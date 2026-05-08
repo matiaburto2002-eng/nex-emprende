@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nex Emprende — Consultora Contable y Gestión Empresarial</title>
+  <meta name="description" content="Acompañamos a emprendedores y pymes en Chile con servicios contables, tributarios y de gestión de personas." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* ── VARIABLES EXACTAS DE LOVABLE ── */
+    :root {
+      --brand-navy:      #1e3a5f;   /* oklch(32% .09 255) */
+      --brand-navy-deep: #152c4a;   /* oklch(24% .08 258) */
+      --brand-teal:      #3db8b0;   /* oklch(74% .11 200) */
+      --brand-teal-soft: #7dd4cf;   /* oklch(85% .07 200) */
+      --bg:              #f0f4f8;   /* oklch(99% .005 230) — fondo gris azulado muy claro */
+      --fg:              #1a2744;   /* oklch(22% .06 255) */
+      --muted:           #e8edf3;   /* oklch(96% .01 230) */
+      --muted-fg:        #6b7fa3;   /* oklch(50% .03 250) */
+      --card-bg:         #ffffff;
+      --gradient-hero:   linear-gradient(135deg, #152c4a 0%, #1e3a5f 50%, #2d5a8e 100%);
+      --gradient-accent: linear-gradient(135deg, #1e3a5f 0%, #3db8b0 100%);
+      --gradient-cta:    linear-gradient(135deg, #1e3a5f 0%, #2a5298 50%, #3db8b0 100%);
+      --radius: 0.75rem;
+      --shadow-card: 0 1px 3px rgba(30,58,95,0.08), 0 4px 16px rgba(30,58,95,0.06);
+      --shadow-hover: 0 8px 32px rgba(30,58,95,0.15);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      line-height: 1.6;
+    }
+
+    /* ═══════════════════════════════════════
+       NAV
+    ═══════════════════════════════════════ */
+    header {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(240,244,248,0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(30,58,95,0.08);
+      height: 72px;
+      display: flex; align-items: center;
+      padding: 0 32px;
+      transition: box-shadow 0.3s;
+    }
+    header.scrolled { box-shadow: 0 2px 16px rgba(30,58,95,0.10); }
+
+    .nav-inner {
+      width: 100%; max-width: 1280px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+
+    .nav-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+    .nav-logo img { height: 44px; width: auto; }
+    .nav-logo-text { display: flex; flex-direction: column; line-height: 1; }
+    .nav-logo-name {
+      font-family: 'Sora', sans-serif;
+      font-size: 18px; font-weight: 700;
+      color: var(--brand-navy);
+    }
+    .nav-logo-sub {
+      font-size: 9px; font-weight: 500;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--brand-teal);
+      margin-top: 2px;
+    }
+
+    nav { display: flex; align-items: center; gap: 8px; }
+    nav a {
+      font-family: 'Inter', sans-serif;
+      font-size: 14px; font-weight: 500;
+      color: var(--fg);
+      text-decoration: none;
+      padding: 8px 16px;
+      border-radius: 8px;
+      transition: color 0.2s, background 0.2s;
+    }
+    nav a:hover { color: var(--brand-teal); background: rgba(61,184,176,0.08); }
+
+    .btn-nav {
+      background: var(--brand-navy) !important;
+      color: #fff !important;
+      padding: 10px 22px !important;
+      border-radius: 10px !important;
+      font-weight: 600 !important;
+      transition: background 0.2s, transform 0.15s !important;
+    }
+    .btn-nav:hover {
+      background: var(--brand-teal) !important;
+      color: #fff !important;
+      transform: translateY(-1px);
+    }
+
+    .hamburger {
+      display: none; flex-direction: column; gap: 5px;
+      background: none; border: none; cursor: pointer; padding: 6px;
+    }
+    .hamburger span { display: block; width: 22px; height: 2px; background: var(--brand-navy); border-radius: 2px; }
+
+    /* ═══════════════════════════════════════
+       HERO
+    ═══════════════════════════════════════ */
+    #inicio {
+      min-height: 100vh;
+      background: var(--gradient-hero);
+      padding-top: 72px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 0;
+      overflow: hidden;
+      position: relative;
+    }
+    #inicio::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 80% 50%, rgba(61,184,176,0.12) 0%, transparent 55%);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      padding: 80px 60px 80px 80px;
+      position: relative; z-index: 2;
+      max-width: 640px;
+    }
+
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 100px;
+      padding: 6px 16px;
+      font-size: 13px; font-weight: 500;
+      color: rgba(255,255,255,0.85);
+      background: rgba(255,255,255,0.07);
+      margin-bottom: 28px;
+    }
+    .hero-badge-dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--brand-teal);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    .hero-title {
+      font-family: 'Sora', sans-serif;
+      font-size: clamp(38px, 4.5vw, 60px);
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.1;
+      margin-bottom: 24px;
+    }
+    .hero-title .teal { color: var(--brand-teal); }
+
+    .hero-desc {
+      font-size: 17px; font-weight: 300;
+      color: rgba(255,255,255,0.75);
+      line-height: 1.7;
+      margin-bottom: 40px;
+      max-width: 480px;
+    }
+
+    .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 52px; }
+
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--brand-teal);
+      color: #fff;
+      font-family: 'Inter', sans-serif;
+      font-size: 15px; font-weight: 600;
+      padding: 13px 26px;
+      border-radius: var(--radius);
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+      box-shadow: 0 4px 20px rgba(61,184,176,0.35);
+    }
+    .btn-primary:hover {
+      background: var(--brand-teal-soft);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(61,184,176,0.45);
+    }
+
+    .btn-outline {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: transparent;
+      color: rgba(255,255,255,0.85);
+      font-family: 'Inter', sans-serif;
+      font-size: 15px; font-weight: 500;
+      padding: 13px 26px;
+      border-radius: var(--radius);
+      border: 1px solid rgba(255,255,255,0.25);
+      text-decoration: none;
+      transition: border-color 0.2s, color 0.2s, transform 0.15s;
+    }
+    .btn-outline:hover {
+      border-color: rgba(255,255,255,0.6);
+      color: #fff;
+      transform: translateY(-2px);
+    }
+
+    .hero-tags { display: flex; gap: 16px; flex-wrap: wrap; }
+    .hero-tag {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 13px; font-weight: 400;
+      color: rgba(255,255,255,0.6);
+    }
+    .hero-tag-icon {
+      width: 28px; height: 28px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 6px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 14px;
+    }
+
+    .hero-image {
+      position: relative; z-index: 2;
+      padding: 80px 80px 80px 40px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .hero-image img {
+      width: 100%;
+      max-width: 560px;
+      height: 420px;
+      object-fit: cover;
+      border-radius: 20px;
+      box-shadow: 0 32px 64px rgba(0,0,0,0.4);
+    }
+
+    /* ═══════════════════════════════════════
+       PILARES (3 cards bajo hero)
+    ═══════════════════════════════════════ */
+    .pilares {
+      background: var(--bg);
+      padding: 0 80px;
+    }
+    .pilares-inner {
+      max-width: 1280px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(3,1fr);
+      gap: 24px;
+      transform: translateY(-48px);
+    }
+    .pilar-card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 32px 28px;
+      box-shadow: var(--shadow-card);
+      border: 1px solid rgba(30,58,95,0.06);
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+    .pilar-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); }
+
+    .pilar-icon {
+      width: 48px; height: 48px;
+      background: var(--brand-teal);
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px;
+      margin-bottom: 18px;
+    }
+    .pilar-title {
+      font-family: 'Sora', sans-serif;
+      font-size: 17px; font-weight: 600;
+      color: var(--brand-teal);
+      margin-bottom: 8px;
+    }
+    .pilar-desc {
+      font-size: 14px; font-weight: 400;
+      color: var(--muted-fg);
+      line-height: 1.6;
+    }
+
+    /* ═══════════════════════════════════════
+       SECCIONES GENERALES
+    ═══════════════════════════════════════ */
+    .section-wrap {
+      max-width: 1280px; margin: 0 auto;
+    }
+
+    .section-label {
+      display: inline-block;
+      font-size: 12px; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.12em;
+      color: var(--brand-teal);
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-family: 'Sora', sans-serif;
+      font-size: clamp(28px, 3vw, 42px);
+      font-weight: 700;
+      color: var(--brand-navy);
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+    .section-sub {
+      font-size: 16px; font-weight: 400;
+      color: var(--muted-fg);
+      max-width: 560px;
+      line-height: 1.65;
+    }
+    .section-header {
+      display: flex; align-items: flex-end; justify-content: space-between;
+      gap: 32px; margin-bottom: 56px; flex-wrap: wrap;
+    }
+
+    /* ═══════════════════════════════════════
+       SERVICIOS
+    ═══════════════════════════════════════ */
+    #servicios {
+      background: var(--bg);
+      padding: 80px 80px 100px;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .service-card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+      border: 1px solid rgba(30,58,95,0.06);
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+    .service-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-hover); }
+
+    .service-img {
+      width: 100%; height: 180px;
+      object-fit: cover;
+      display: block;
+      position: relative;
+    }
+    .service-img-wrap { position: relative; overflow: hidden; }
+    .service-img-wrap img { width: 100%; height: 180px; object-fit: cover; display: block; }
+    .service-img-icon {
+      position: absolute; top: 12px; left: 12px;
+      width: 36px; height: 36px;
+      background: var(--card-bg);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    }
+
+    .service-body { padding: 24px; }
+    .service-name {
+      font-family: 'Sora', sans-serif;
+      font-size: 17px; font-weight: 600;
+      color: var(--brand-teal);
+      margin-bottom: 8px;
+    }
+    .service-desc {
+      font-size: 14px; color: var(--muted-fg);
+      line-height: 1.6; margin-bottom: 18px;
+    }
+    .service-link {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 14px; font-weight: 600;
+      color: var(--brand-teal);
+      text-decoration: none;
+      transition: gap 0.2s;
+    }
+    .service-link:hover { gap: 10px; }
+
+    /* ═══════════════════════════════════════
+       CTA BANNER
+    ═══════════════════════════════════════ */
+    .cta-banner {
+      background: var(--gradient-cta);
+      border-radius: 20px;
+      margin: 0 80px;
+      padding: 56px 72px;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 40px; flex-wrap: wrap;
+      position: relative; overflow: hidden;
+    }
+    .cta-banner::before {
+      content: '';
+      position: absolute; right: -60px; top: -60px;
+      width: 300px; height: 300px;
+      background: radial-gradient(circle, rgba(61,184,176,0.18) 0%, transparent 70%);
+    }
+    .cta-title {
+      font-family: 'Sora', sans-serif;
+      font-size: clamp(24px, 3vw, 38px);
+      font-weight: 700; color: #fff;
+      line-height: 1.2; margin-bottom: 12px;
+    }
+    .cta-sub {
+      font-size: 16px; font-weight: 300;
+      color: rgba(255,255,255,0.75);
+      max-width: 480px;
+    }
+    .btn-cta {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--brand-teal);
+      color: #fff;
+      font-family: 'Inter', sans-serif;
+      font-size: 16px; font-weight: 600;
+      padding: 15px 32px;
+      border-radius: var(--radius);
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.2s, transform 0.15s;
+      box-shadow: 0 4px 20px rgba(61,184,176,0.4);
+      flex-shrink: 0;
+    }
+    .btn-cta:hover { background: var(--brand-teal-soft); transform: translateY(-2px); }
+
+    /* ═══════════════════════════════════════
+       FOOTER
+    ═══════════════════════════════════════ */
+    footer {
+      background: var(--bg);
+      padding: 60px 80px 32px;
+      margin-top: 80px;
+    }
+    .footer-inner {
+      max-width: 1280px; margin: 0 auto;
+    }
+    .footer-grid {
+      display: grid; grid-template-columns: 2fr 1fr 1fr;
+      gap: 64px; padding-bottom: 40px;
+      border-bottom: 1px solid rgba(30,58,95,0.1);
+      margin-bottom: 28px;
+    }
+    .footer-logo { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+    .footer-logo img { height: 40px; }
+    .footer-brand-name {
+      font-family: 'Sora', sans-serif;
+      font-size: 17px; font-weight: 700;
+      color: var(--brand-navy);
+    }
+    .footer-desc {
+      font-size: 14px; color: var(--muted-fg);
+      line-height: 1.65; max-width: 300px;
+    }
+    .footer-col-title {
+      font-family: 'Sora', sans-serif;
+      font-size: 14px; font-weight: 600;
+      color: var(--brand-teal);
+      margin-bottom: 20px;
+    }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+    .footer-links a {
+      font-size: 14px; color: var(--muted-fg);
+      text-decoration: none; transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--brand-teal); }
+    .footer-links li { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--muted-fg); }
+    .footer-links li a { color: var(--muted-fg); }
+    .footer-bottom {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 12px;
+    }
+    .footer-copy { font-size: 13px; color: var(--muted-fg); }
+
+    /* ═══════════════════════════════════════
+       ANIMACIONES
+    ═══════════════════════════════════════ */
+    .reveal {
+      opacity: 0; transform: translateY(24px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ═══════════════════════════════════════
+       RESPONSIVE
+    ═══════════════════════════════════════ */
+    @media (max-width: 1024px) {
+      #inicio { grid-template-columns: 1fr; }
+      .hero-image { display: none; }
+      .hero-content { padding: 80px 40px; max-width: 100%; }
+      .services-grid { grid-template-columns: repeat(2,1fr); }
+      #servicios, .cta-banner, footer { padding-left: 40px; padding-right: 40px; }
+      .cta-banner { margin: 0 40px; }
+      .pilares { padding: 0 40px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
+    }
+    @media (max-width: 640px) {
+      .hero-content { padding: 60px 24px; }
+      .services-grid { grid-template-columns: 1fr; }
+      .pilares-inner { grid-template-columns: 1fr; transform: translateY(-24px); }
+      #servicios, footer { padding-left: 24px; padding-right: 24px; }
+      .cta-banner { margin: 0 24px; padding: 36px 28px; flex-direction: column; }
+      .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+      .pilares { padding: 0 24px; }
+      header { padding: 0 20px; }
+      nav { display: none; }
+      nav.open {
+        display: flex; flex-direction: column;
+        position: fixed; top: 72px; left: 0; right: 0;
+        background: var(--bg);
+        padding: 20px 24px;
+        border-bottom: 1px solid rgba(30,58,95,0.08);
+        z-index: 99; gap: 8px;
+      }
+      .hamburger { display: flex; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══ HEADER ═══ -->
+<header id="header">
+  <div class="nav-inner">
+    <a href="#inicio" class="nav-logo">
+      <img src="https://nex-emprende-launchpad.lovable.app/assets/logo-DqQKSVnS.png" alt="Nex Emprende" />
+      <div class="nav-logo-text">
+        <span class="nav-logo-name">Nex Emprende</span>
+        <span class="nav-logo-sub">Consultora de Gestión y Desarrollo Empresarial</span>
+      </div>
+    </a>
+    <nav id="navMenu">
+      <a href="#inicio">Inicio</a>
+      <a href="#servicios">Servicios</a>
+      <a href="#nosotros">Nosotros</a>
+      <a href="#contacto">Contacto</a>
+      <a href="#contacto" class="btn-nav">Cotiza ahora</a>
+    </nav>
+    <button class="hamburger" onclick="toggleMenu()" aria-label="Menú">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+
+<!-- ═══ HERO ═══ -->
+<section id="inicio">
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="hero-badge-dot"></span>
+      Consultora de gestión y desarrollo empresarial
+    </div>
+
+    <h1 class="hero-title">
+      Tu socio<br/>
+      estratégico para<br/>
+      <span class="teal">emprender con<br/>confianza</span>
+    </h1>
+
+    <p class="hero-desc">
+      Soluciones contables, tributarias y de gestión de personas para emprendedores y pymes en Chile. Procesos simples, claros y confiables.
+    </p>
+
+    <div class="hero-btns">
+      <a href="#contacto" class="btn-primary">Agenda una asesoría</a>
+      <a href="#servicios" class="btn-outline">Ver servicios →</a>
+    </div>
+
+    <div class="hero-tags">
+      <div class="hero-tag">
+        <div class="hero-tag-icon">💻</div>
+        Atención digital y presencial
+      </div>
+      <div class="hero-tag">
+        <div class="hero-tag-icon">✅</div>
+        Cumplimiento SII garantizado
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-image">
+    <img
+      src="https://nex-emprende-launchpad.lovable.app/assets/hero-CLp2pz9g.jpg"
+      alt="Equipo Nex Emprende asesorando a emprendedores"
+    />
+  </div>
+</section>
+
+
+<!-- ═══ PILARES ═══ -->
+<div class="pilares">
+  <div class="pilares-inner">
+    <div class="pilar-card reveal">
+      <div class="pilar-icon">🛡️</div>
+      <div class="pilar-title">Confianza y respaldo</div>
+      <p class="pilar-desc">Profesionales certificados y procesos auditables que aseguran tranquilidad en cada etapa.</p>
+    </div>
+    <div class="pilar-card reveal">
+      <div class="pilar-icon">📈</div>
+      <div class="pilar-title">Crecimiento sostenible</div>
+      <p class="pilar-desc">Convertimos la contabilidad en una herramienta estratégica para tu desarrollo.</p>
+    </div>
+    <div class="pilar-card reveal">
+      <div class="pilar-icon">🤝</div>
+      <div class="pilar-title">Atención cercana</div>
+      <p class="pilar-desc">Acompañamiento personalizado, claro y en lenguaje simple para que tomes mejores decisiones.</p>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══ SERVICIOS ═══ -->
+<section id="servicios">
+  <div class="section-wrap">
+    <div class="section-header reveal">
+      <div>
+        <span class="section-label">Nuestros servicios</span>
+        <h2 class="section-title">Soluciones integrales para<br/>tu empresa</h2>
+        <p class="section-sub">Acompañamos a emprendedores y pymes con un portafolio pensado para cada etapa de tu negocio.</p>
+      </div>
+      <a href="#contacto" class="btn-primary">Ver todos →</a>
+    </div>
+
+    <div class="services-grid">
+
+      <div class="service-card reveal">
+        <div class="service-img-wrap">
+          <img src="https://nex-emprende-launchpad.lovable.app/assets/banner-formalizacion-CsZ2XSlY.jpg" alt="Formalización de Empresas" />
+          <div class="service-img-icon">🏢</div>
+        </div>
+        <div class="service-body">
+          <div class="service-name">Formalización de Empresas</div>
+          <p class="service-desc">Comienza con bases sólidas y legales desde el día uno.</p>
+          <a href="#contacto" class="service-link">Conocer más →</a>
+        </div>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="service-img-wrap">
+          <img src="https://nex-emprende-launchpad.lovable.app/assets/banner-contabilidad-BbyYVqX7.jpg" alt="Contabilidad Digital" />
+          <div class="service-img-icon">💻</div>
+        </div>
+        <div class="service-body">
+          <div class="service-name">Contabilidad Digital</div>
+          <p class="service-desc">Tu contabilidad ordenada, en línea y siempre disponible.</p>
+          <a href="#contacto" class="service-link">Conocer más →</a>
+        </div>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="service-img-wrap">
+          <img src="https://nex-emprende-launchpad.lovable.app/assets/banner-tributaria-Cqxte9dk.jpg" alt="Gestión Tributaria" />
+          <div class="service-img-icon">📋</div>
+        </div>
+        <div class="service-body">
+          <div class="service-name">Gestión Tributaria</div>
+          <p class="service-desc">Cumplimiento al día y planificación para pagar lo justo.</p>
+          <a href="#contacto" class="service-link">Conocer más →</a>
+        </div>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="service-img-wrap">
+          <img src="https://nex-emprende-launchpad.lovable.app/assets/banner-reportes-rurPoJMI.jpg" alt="Reportes Financieros" />
+          <div class="service-img-icon">📊</div>
+        </div>
+        <div class="service-body">
+          <div class="service-name">Reportes Financieros</div>
+          <p class="service-desc">Información financiera lista para crecer y financiarte.</p>
+          <a href="#contacto" class="service-link">Conocer más →</a>
+        </div>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="service-img-wrap">
+          <img src="https://nex-emprende-launchpad.lovable.app/assets/banner-laboral-BcZafQzu.jpg" alt="Asesoría Laboral Integral" />
+          <div class="service-img-icon">⚖️</div>
+        </div>
+        <div class="service-body">
+          <div class="service-name">Asesoría Laboral Integral</div>
+          <p class="service-desc">Gestiona a tu equipo con respaldo legal en cada etapa.</p>
+          <a href="#contacto" class="service-link">Conocer más →</a>
+        </div>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="service-img-wrap">
+          <img src="https://nex-emprende-launchpad.lovable.app/assets/banner-acompanamiento-DmR-sLBL.jpg" alt="Acompañamiento Empresarial" />
+          <div class="service-img-icon">🚀</div>
+        </div>
+        <div class="service-body">
+          <div class="service-name">Acompañamiento Empresarial</div>
+          <p class="service-desc">Un socio estratégico que crece junto a tu negocio.</p>
+          <a href="#contacto" class="service-link">Conocer más →</a>
+        </div>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="service-img-wrap">
+          <img src="https://nex-emprende-launchpad.lovable.app/assets/banner-analisis-CunM7J5L.jpg" alt="Análisis Organizacional" />
+          <div class="service-img-icon">🔍</div>
+        </div>
+        <div class="service-body">
+          <div class="service-name">Análisis Organizacional</div>
+          <p class="service-desc">Diagnostica, ordena y potencia tu organización.</p>
+          <a href="#contacto" class="service-link">Conocer más →</a>
+        </div>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="service-img-wrap">
+          <img src="https://nex-emprende-launchpad.lovable.app/assets/banner-desarrollo-CfAPG8RW.jpg" alt="Desarrollo Organizacional" />
+          <div class="service-img-icon">🌱</div>
+        </div>
+        <div class="service-body">
+          <div class="service-name">Desarrollo Organizacional</div>
+          <p class="service-desc">Personas, cultura y estructura alineadas a tu estrategia.</p>
+          <a href="#contacto" class="service-link">Conocer más →</a>
+        </div>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="service-img-wrap">
+          <img src="https://nex-emprende-launchpad.lovable.app/assets/banner-reclutamiento-DjmPnkXY.jpg" alt="Reclutamiento y Selección" />
+          <div class="service-img-icon">👥</div>
+        </div>
+        <div class="service-body">
+          <div class="service-name">Reclutamiento y Selección</div>
+          <p class="service-desc">El talento correcto, en el cargo correcto, al primer intento.</p>
+          <a href="#contacto" class="service-link">Conocer más →</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══ CTA BANNER ═══ -->
+<div class="cta-banner reveal" style="margin-bottom: 80px;">
+  <div>
+    <h2 class="cta-title">¿Listo para llevar tu negocio<br/>al siguiente nivel?</h2>
+    <p class="cta-sub">Conversemos sobre tu proyecto. Te acompañamos desde la formalización hasta la consolidación de tu empresa.</p>
+  </div>
+  <a href="#contacto" class="btn-cta">Hablemos →</a>
+</div>
+
+
+<!-- ═══ NOSOTROS ═══ -->
+<section id="nosotros" style="padding: 80px 80px 100px; background: var(--bg);">
+  <div class="section-wrap">
+    <div class="section-header reveal">
+      <div>
+        <span class="section-label">Con base en Osorno · Región de Los Lagos</span>
+        <h2 class="section-title">Quiénes somos</h2>
+        <p class="section-sub">En Nex Emprende acompañamos a emprendedores y pymes en todo su ciclo de vida empresarial, entregando soluciones contables, tributarias y de gestión de personas, de manera digital y presencial, claras y cercanas.</p>
+      </div>
+    </div>
+
+    <!-- Misión / Visión / Propósito -->
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-bottom:64px;" class="reveal">
+      <div style="background:var(--card-bg);border-radius:var(--radius);padding:32px;box-shadow:var(--shadow-card);border:1px solid rgba(30,58,95,0.06);">
+        <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.12em;color:var(--brand-teal);margin-bottom:14px;">Misión</div>
+        <p style="font-size:14px;color:var(--muted-fg);line-height:1.7;">Acompañar a emprendedores y pymes en cada etapa de su ciclo de vida con soluciones contables, tributarias, de análisis organizacional y reclutamiento, a través de procesos simples y confiables.</p>
+      </div>
+      <div style="background:var(--card-bg);border-radius:var(--radius);padding:32px;box-shadow:var(--shadow-card);border:1px solid rgba(30,58,95,0.06);">
+        <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.12em;color:var(--brand-teal);margin-bottom:14px;">Visión</div>
+        <p style="font-size:14px;color:var(--muted-fg);line-height:1.7;">Ser el socio estratégico preferido de los emprendedores en Chile, reconocidos por impulsar el desarrollo organizacional y transformar la contabilidad en una herramienta de crecimiento.</p>
+      </div>
+      <div style="background:var(--card-bg);border-radius:var(--radius);padding:32px;box-shadow:var(--shadow-card);border:1px solid rgba(30,58,95,0.06);">
+        <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.12em;color:var(--brand-teal);margin-bottom:14px;">Propósito</div>
+        <p style="font-size:14px;color:var(--muted-fg);line-height:1.7;">Creemos que la contabilidad y la gestión de personas no deben ser un obstáculo, sino herramientas estratégicas que permiten formalizar empresas y construir equipos sólidos.</p>
+      </div>
+    </div>
+
+    <!-- Equipo -->
+    <h3 style="font-family:'Sora',sans-serif;font-size:26px;font-weight:700;color:var(--brand-navy);margin-bottom:8px;" class="reveal">Profesionales detrás de la consultora</h3>
+    <p style="font-size:15px;color:var(--muted-fg);margin-bottom:40px;max-width:560px;" class="reveal">Un equipo multidisciplinario que combina la gestión de personas con la rigurosidad de la contabilidad.</p>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-bottom:64px;" class="reveal">
+
+      <!-- Matías -->
+      <div style="background:var(--card-bg);border-radius:var(--radius);padding:32px;box-shadow:var(--shadow-card);border:1px solid rgba(30,58,95,0.06);">
+        <div style="display:flex;align-items:flex-start;gap:20px;margin-bottom:20px;">
+          <div style="width:64px;height:64px;min-width:64px;border-radius:14px;background:var(--gradient-accent);display:flex;align-items:center;justify-content:center;font-family:'Sora',sans-serif;font-size:24px;font-weight:700;color:#fff;">M</div>
+          <div>
+            <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.1em;color:var(--brand-teal);margin-bottom:4px;">Psicólogo Organizacional</div>
+            <div style="font-family:'Sora',sans-serif;font-size:18px;font-weight:700;color:var(--brand-navy);">Matías Aburto Guzmán</div>
+          </div>
+        </div>
+        <p style="font-size:14px;color:var(--muted-fg);line-height:1.7;margin-bottom:18px;">Especialista en gestión de personas y desarrollo organizacional, lidera los procesos de reclutamiento, evaluación y fortalecimiento de equipos para potenciar el rendimiento de cada organización.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px;">
+          <span style="font-size:12px;font-weight:500;color:var(--brand-navy);background:var(--muted);padding:4px 12px;border-radius:100px;">Desarrollo Organizacional</span>
+          <span style="font-size:12px;font-weight:500;color:var(--brand-navy);background:var(--muted);padding:4px 12px;border-radius:100px;">Reclutamiento y Selección</span>
+          <span style="font-size:12px;font-weight:500;color:var(--brand-navy);background:var(--muted);padding:4px 12px;border-radius:100px;">Perfiles de Cargo</span>
+          <span style="font-size:12px;font-weight:500;color:var(--brand-navy);background:var(--muted);padding:4px 12px;border-radius:100px;">Evaluaciones Psicológicas</span>
+        </div>
+        <a href="tel:+56978144142" style="display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:var(--brand-teal);text-decoration:none;">📱 +56 9 7814 4142</a>
+        <div style="font-size:13px;font-style:italic;color:var(--muted-fg);margin-top:14px;padding-top:14px;border-top:1px solid var(--muted);">"Impulsa el rendimiento de tu equipo y organización."</div>
+      </div>
+
+      <!-- Nicolás -->
+      <div style="background:var(--card-bg);border-radius:var(--radius);padding:32px;box-shadow:var(--shadow-card);border:1px solid rgba(30,58,95,0.06);">
+        <div style="display:flex;align-items:flex-start;gap:20px;margin-bottom:20px;">
+          <div style="width:64px;height:64px;min-width:64px;border-radius:14px;background:var(--gradient-accent);display:flex;align-items:center;justify-content:center;font-family:'Sora',sans-serif;font-size:24px;font-weight:700;color:#fff;">N</div>
+          <div>
+            <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.1em;color:var(--brand-teal);margin-bottom:4px;">Contador Público y Auditor</div>
+            <div style="font-family:'Sora',sans-serif;font-size:18px;font-weight:700;color:var(--brand-navy);">Nicolás Vidal Guzmán</div>
+          </div>
+        </div>
+        <p style="font-size:14px;color:var(--muted-fg);line-height:1.7;margin-bottom:18px;">Profesional con foco en contabilidad estratégica y cumplimiento tributario, transforma los números en información financiera clara para apoyar la toma de decisiones de los emprendedores.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px;">
+          <span style="font-size:12px;font-weight:500;color:var(--brand-navy);background:var(--muted);padding:4px 12px;border-radius:100px;">Formalización de empresas</span>
+          <span style="font-size:12px;font-weight:500;color:var(--brand-navy);background:var(--muted);padding:4px 12px;border-radius:100px;">Contabilidad tributaria</span>
+          <span style="font-size:12px;font-weight:500;color:var(--brand-navy);background:var(--muted);padding:4px 12px;border-radius:100px;">Control de ingresos y gastos</span>
+          <span style="font-size:12px;font-weight:500;color:var(--brand-navy);background:var(--muted);padding:4px 12px;border-radius:100px;">Gestión de remuneraciones</span>
+        </div>
+        <a href="tel:+56938934527" style="display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:var(--brand-teal);text-decoration:none;">📱 +56 9 3893 4527</a>
+        <div style="font-size:13px;font-style:italic;color:var(--muted-fg);margin-top:14px;padding-top:14px;border-top:1px solid var(--muted);">"Información financiera clara para una mejor toma de decisiones."</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══ CONTACTO ═══ -->
+<section id="contacto" style="padding: 80px 80px 100px; background: var(--muted);">
+  <div class="section-wrap">
+    <div class="section-header reveal">
+      <div>
+        <span class="section-label">Hablemos de tu proyecto</span>
+        <h2 class="section-title">¿Cómo podemos<br/>ayudarte?</h2>
+        <p class="section-sub">Cuéntanos sobre tu negocio y te respondemos a la brevedad con una propuesta a tu medida.</p>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1.5fr;gap:64px;align-items:start;" class="reveal">
+
+      <!-- Info -->
+      <div>
+        <div style="display:flex;flex-direction:column;gap:24px;">
+          <div style="display:flex;align-items:center;gap:16px;">
+            <div style="width:44px;height:44px;min-width:44px;background:var(--brand-teal);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;">📧</div>
+            <div>
+              <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--muted-fg);margin-bottom:3px;">Email</div>
+              <a href="mailto:contacto@nexemprende.cl" style="font-size:15px;font-weight:500;color:var(--brand-teal);text-decoration:none;">contacto@nexemprende.cl</a>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:16px;">
+            <div style="width:44px;height:44px;min-width:44px;background:var(--brand-teal);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;">📷</div>
+            <div>
+              <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--muted-fg);margin-bottom:3px;">Instagram</div>
+              <a href="https://instagram.com/nexemprendecl" target="_blank" style="font-size:15px;font-weight:500;color:var(--brand-teal);text-decoration:none;">@nexemprendecl</a>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:16px;">
+            <div style="width:44px;height:44px;min-width:44px;background:var(--brand-teal);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;">🏢</div>
+            <div>
+              <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--muted-fg);margin-bottom:3px;">Nex Emprende SpA</div>
+              <span style="font-size:15px;font-weight:500;color:var(--fg);">RUT: 78.225.167-8 · Chile</span>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:16px;">
+            <div style="width:44px;height:44px;min-width:44px;background:var(--brand-teal);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;">📱</div>
+            <div>
+              <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--muted-fg);margin-bottom:3px;">Teléfonos</div>
+              <a href="tel:+56978144142" style="font-size:14px;font-weight:500;color:var(--brand-teal);text-decoration:none;display:block;">+56 9 7814 4142 — Matías</a>
+              <a href="tel:+56938934527" style="font-size:14px;font-weight:500;color:var(--brand-teal);text-decoration:none;">+56 9 3893 4527 — Nicolás</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Formulario -->
+      <div style="background:var(--card-bg);border-radius:var(--radius);padding:44px;box-shadow:var(--shadow-card);border:1px solid rgba(30,58,95,0.06);">
+        <h3 style="font-family:'Sora',sans-serif;font-size:22px;font-weight:700;color:var(--brand-navy);margin-bottom:28px;">Envíanos un mensaje</h3>
+        <form id="contactForm" onsubmit="handleSubmit(event)" style="display:flex;flex-direction:column;gap:20px;">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+            <div style="display:flex;flex-direction:column;gap:7px;">
+              <label style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;color:var(--muted-fg);">Nombre</label>
+              <input id="nombre" type="text" placeholder="Tu nombre" required
+                style="font-family:'Inter',sans-serif;font-size:15px;color:var(--fg);background:var(--muted);border:1.5px solid transparent;border-radius:10px;padding:12px 15px;outline:none;transition:border-color 0.2s;"
+                onfocus="this.style.borderColor='var(--brand-teal)';this.style.background='#fff'"
+                onblur="this.style.borderColor='transparent';this.style.background='var(--muted)'" />
+            </div>
+            <div style="display:flex;flex-direction:column;gap:7px;">
+              <label style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;color:var(--muted-fg);">Email</label>
+              <input id="email" type="email" placeholder="tu@email.cl" required
+                style="font-family:'Inter',sans-serif;font-size:15px;color:var(--fg);background:var(--muted);border:1.5px solid transparent;border-radius:10px;padding:12px 15px;outline:none;transition:border-color 0.2s;"
+                onfocus="this.style.borderColor='var(--brand-teal)';this.style.background='#fff'"
+                onblur="this.style.borderColor='transparent';this.style.background='var(--muted)'" />
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:7px;">
+            <label style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;color:var(--muted-fg);">Teléfono</label>
+            <input id="telefono" type="tel" placeholder="+56 9 XXXX XXXX"
+              style="font-family:'Inter',sans-serif;font-size:15px;color:var(--fg);background:var(--muted);border:1.5px solid transparent;border-radius:10px;padding:12px 15px;outline:none;transition:border-color 0.2s;"
+              onfocus="this.style.borderColor='var(--brand-teal)';this.style.background='#fff'"
+              onblur="this.style.borderColor='transparent';this.style.background='var(--muted)'" />
+          </div>
+          <div style="display:flex;flex-direction:column;gap:7px;">
+            <label style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;color:var(--muted-fg);">¿En qué te podemos ayudar?</label>
+            <textarea id="mensaje" rows="4" placeholder="Cuéntanos sobre tu negocio y qué necesitas…" required
+              style="font-family:'Inter',sans-serif;font-size:15px;color:var(--fg);background:var(--muted);border:1.5px solid transparent;border-radius:10px;padding:12px 15px;outline:none;transition:border-color 0.2s;resize:vertical;"
+              onfocus="this.style.borderColor='var(--brand-teal)';this.style.background='#fff'"
+              onblur="this.style.borderColor='transparent';this.style.background='var(--muted)'"></textarea>
+          </div>
+          <button type="submit"
+            style="font-family:'Inter',sans-serif;font-size:15px;font-weight:600;color:#fff;background:var(--brand-navy);border:none;border-radius:10px;padding:14px;cursor:pointer;transition:background 0.2s,transform 0.15s;"
+            onmouseover="this.style.background='var(--brand-teal)';this.style.transform='translateY(-2px)'"
+            onmouseout="this.style.background='var(--brand-navy)';this.style.transform='none'">
+            Enviar mensaje →
+          </button>
+        </form>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">
+          <img src="https://nex-emprende-launchpad.lovable.app/assets/logo-DqQKSVnS.png" alt="Nex Emprende" />
+          <span class="footer-brand-name">Nex Emprende</span>
+        </div>
+        <p class="footer-desc">Consultora de gestión y desarrollo empresarial. Tu socio estratégico para emprender con confianza.</p>
+      </div>
+      <div>
+        <div class="footer-col-title">Navegación</div>
+        <ul class="footer-links">
+          <li><a href="#inicio">Inicio</a></li>
+          <li><a href="#servicios">Servicios</a></li>
+          <li><a href="#nosotros">Nosotros</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Contacto</div>
+        <ul class="footer-links">
+          <li>RUT: 78.225.167-8</li>
+          <li>📷 <a href="https://instagram.com/nexemprendecl" target="_blank">@nexemprendecl</a></li>
+          <li>✉️ <a href="mailto:contacto@nexemprende.cl">contacto@nexemprende.cl</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-copy">© 2026 Nex Emprende SpA. Todos los derechos reservados.</span>
+    </div>
+  </div>
+</footer>
+
+
+<script>
+  // Nav shadow on scroll
+  window.addEventListener('scroll', () => {
+    document.getElementById('header').classList.toggle('scrolled', window.scrollY > 10);
+  });
+
+  // Mobile menu
+  function toggleMenu() {
+    document.getElementById('navMenu').classList.toggle('open');
+  }
+  document.querySelectorAll('#navMenu a').forEach(a => {
+    a.addEventListener('click', () => document.getElementById('navMenu').classList.remove('open'));
+  });
+
+  // Scroll reveal con stagger
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 100);
+        obs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+  // Formulario → WhatsApp
+  function handleSubmit(e) {
+    e.preventDefault();
+    const nombre = document.getElementById('nombre').value;
+    const email = document.getElementById('email').value;
+    const tel = document.getElementById('telefono').value;
+    const msg = document.getElementById('mensaje').value;
+    const text = encodeURIComponent(
+      `Hola Nex Emprende! Soy ${nombre}.\nEmail: ${email}\n` +
+      (tel ? `Teléfono: ${tel}\n` : '') +
+      `\n${msg}`
+    );
+    window.open(`https://wa.me/56978144142?text=${text}`, '_blank');
+  }
+</script>
+
+</body>
+</html>
